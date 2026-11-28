@@ -724,6 +724,10 @@
         {
           "type": "named_arg",
           "named": true
+        },
+        {
+          "type": "rest_operator",
+          "named": true
         }
       ]
     }
