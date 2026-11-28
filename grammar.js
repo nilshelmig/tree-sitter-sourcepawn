@@ -1064,7 +1064,17 @@ module.exports = grammar({
         -11,
         seq(
           "(",
-          commaSep(choice($._expression, $.named_arg, $.ignore_argument)),
+          optional(
+            choice(
+              seq(
+                commaSep1(
+                  choice($._expression, $.named_arg, $.ignore_argument),
+                ),
+                optional(seq(",", $.rest_operator)),
+              ),
+              $.rest_operator,
+            ),
+          ),
           ")",
         ),
       ),
